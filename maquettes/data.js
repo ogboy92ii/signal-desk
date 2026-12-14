@@ -84,7 +84,9 @@
       const display = (d.name || ('Desk ' + d.address.slice(10, 14) + '…' + d.address.slice(-4))) + (C.isOfficial(NETWORK, d.address) ? ' ✓' : '');
       return { name: slug(d.name, d.address, used), display, desk: d.address, publisher: d.publisher, payout: d.payout, bio: d.bio, picture: d.picture,
         style: calls.filter(x => x.cat === 'sport').length > calls.length / 2 ? 'sport' : 'crypto', age: Math.max(0, Math.floor((epoch - d.openedAtEpoch) * C.epochMs(NETWORK) / DAY)), openedAtEpoch: d.openedAtEpoch,
-        followers: graph.followers.get(d.address) || 0, following: graph.following.get(d.publisher) || 0, allCalls: calls };
+        followers: graph.followers.get(d.address) || 0, following: graph.following.get(d.publisher) || 0, allCalls: calls,
+        // Calls dont une livraison a été jugée frauduleuse par le contrat : sans ce champ, social.js donnait « Aucune fraude » à tous.
+        frauds: C.stats(d, epoch)[3] };
     };
     for (let i = 0; i < sorted.length; i += 6) out.push(...await Promise.all(sorted.slice(i, i + 6).map(one)));
     base.splice(0, base.length, ...out);
