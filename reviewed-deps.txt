@@ -5,6 +5,7 @@
 # Reviewed 2026-11-01: crates.io owners, repository, age, downloads, not yanked, licence.
 # Reviewed 2026-11-02 (Ootle 0.49, second testnet reset): tari_bor 0.16.6 (caps preallocation from length headers), tari_template_lib 0.37.0 (drops signer and owner proof getters, adds the component upgrade rule, Locked by default), tari_template_macros 0.26.0 (emits UpdateRule::Locked). Same owners, no build script, no I/O.
 # Reviewed 2026-11-07 (Ootle 0.50.1, protocol V1, templates built before tari_template_lib 0.38 no longer load): tari_bor 0.17.0, tari_template_abi 0.23.0, tari_template_lib 0.38.0, tari_template_lib_types 0.37.0, tari_template_macros 0.27.0 (same Tari owners), minicbor 2.3.1 (same owner, required by tari_template_abi 0.23). No build script, no I/O, not yanked.
+# Reviewed 2026-12-14 (serde, serde_core, serde_derive 1.0.229 were yanked): 1.0.230, same owner (dtolnay), checksums compared with the downloaded crates, source diffed against 1.0.229: only removes compatibility code for compilers older than Rust 1.71 and inlines format arguments. No new dependency, build scripts only lose lines.
 
 blake2 0.10.6 46502ad458c9a52b69d4d4d32775c788b7a1b85e8bc9d482d92250fc0e3f8efe  # RustCrypto
 block-buffer 0.10.4 3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71  # RustCrypto
@@ -15,9 +16,9 @@ minicbor 2.3.1 e7244eafd1e09e7c4e33043881997aa6ab6dffff3ed2cee3395a278980481d6e 
 minicbor-derive 0.19.5 84f5ad8dfe10176465fe33f19ecfcf08783ba66630fdb40b2e4542547c1046f0  # twittner (proc-macro)
 proc-macro2 1.0.107 985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9  # dtolnay
 quote 1.0.47 1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001  # dtolnay
-serde 1.0.229 4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba  # dtolnay, serde-rs
-serde_core 1.0.229 67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48  # dtolnay, serde-rs
-serde_derive 1.0.229 e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348  # dtolnay, serde-rs (proc-macro)
+serde 1.0.230 8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9  # dtolnay, serde-rs
+serde_core 1.0.230 10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28  # dtolnay, serde-rs
+serde_derive 1.0.230 b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e  # dtolnay, serde-rs (proc-macro)
 subtle 2.6.1 13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292  # dalek-cryptography
 syn 2.0.119 872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297  # dtolnay
 syn 3.0.5 12df2e0110f65b775f769bb17ef989067a1d931b2eb822bd4346631eeada89f9  # dtolnay
